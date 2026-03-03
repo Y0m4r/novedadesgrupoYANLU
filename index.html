@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo YANLU - Moda para la Familia</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ---------------------------------- */
+        /* VARIABLES Y RESET CSS */
+        /* ---------------------------------- */
+        :root {
+            --primary-color: #1E2A38; /* Navy Blue Profesional */
+            --secondary-color: #C5A065; /* Dorado Elegante */
+            --accent-color: #D9534F; /* Rojo suave para ofertas/carrito */
+            --text-color: #333333;
+            --light-bg: #F9F9F9;
+            --white: #FFFFFF;
+            --font-main: 'Montserrat', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ---------------------------------- */
+        /* HEADER Y NAVEGACIÓN */
+        /* ---------------------------------- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-actions i {
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--primary-color);
+            transition: transform 0.2s;
+        }
+
+        .header-actions i:hover {
+            transform: scale(1.1);
+            color: var(--secondary-color);
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+        }
+
+        /* ---------------------------------- */
+        /* HERO SECTION */
+        /* ---------------------------------- */
+        #hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1588867838095-285091e3a7b5?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 15px 35px;
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: #b08c4e;
+        }
+
+        /* ---------------------------------- */
+        /* CATEGORÍAS */
+        /* ---------------------------------- */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(30, 42, 56, 0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .category-overlay h3 {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* ---------------------------------- */
+        /* PRODUCTOS BEST-SELLERS */
+        /* ---------------------------------- */
+        #products {
+            background-color: var(--light-bg);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid #eee;
+            transition: box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            background-color: #f5f5f5;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h4 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .product-info .price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .btn-add-cart {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* ---------------------------------- */
+        /* SOBRE NOSOTROS */
+        /* ---------------------------------- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img {
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-text h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 15px;
+            border: 1px solid #eee;
+        }
+
+        .value-item h5 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        /* ---------------------------------- */
+        /* CONTACTO */
+        /* ---------------------------------- */
+        #contact {
+            background-color: var(--light-bg);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            font-family: var(--font-main);
+        }
+
+        .contact-form button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+        }
+        
+        .contact-form button:hover {
+            background-color: #2a3e50;
+        }
+
+        .contact-info-card {
+            background: var(--white);
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            width: 50px;
+        }
+
+        /* ---------------------------------- */
+        /* CARRITO SIDEBAR (Pestaña lateral) */
+        /* ---------------------------------- */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px; /* Oculto por defecto */
+            width: 450px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-open {
+            right: 0; /* Visible */
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        .cart-item-details h4 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-details p {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background-color: var(--light-bg);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .btn-checkout:hover {
+            background-color: #b08c4e;
+        }
+
+        .secure-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* ---------------------------------- */
+        /* FOOTER */
+        /* ---------------------------------- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .footer-about p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .footer-links h4 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .newsletter-form input {
+            padding: 10px;
+            width: 70%;
+            border: none;
+        }
+
+        .newsletter-form button {
+            padding: 10px;
+            background: var(--secondary-color);
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons i {
+            font-size: 1.2rem;
+            color: var(--white);
+            transition: color 0.3s;
+        }
+
+        .social-icons i:hover {
+            color: var(--secondary-color);
+        }
+
+        /* ---------------------------------- */
+        /* RESPONSIVE DESIGN */
+        /* ---------------------------------- */
+        @media (max-width: 1024px) {
+            .products-grid, .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* Ocultar menú desktop */
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+        }
+
+        /* Animación simple */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Grupo <span>YANLU</span></a>
+            
+            <nav class="nav-menu">
+                <a href="#">Dama</a>
+                <a href="#">Caballero</a>
+                <a href="#">Niños</a>
+                <a href="#">Accesorios</a>
+            </nav>
+
+            <div class="header-actions">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-user"></i>
+                <div class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-counter">0</span>
+                </div>
+                <i class="fas fa-bars menu-toggle"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- CARRITO SIDEBAR -->
+    <div class="cart-sidebar" id="cart-panel">
+        <div class="cart-header">
+            <h3>Tu Carrito de Compras</h3>
+            <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Los items se agregarán aquí con JS -->
+            <p style="text-align:center; margin-top:50px; color:#888;">Tu carrito está vacío.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn-checkout">Finalizar Compra</button>
+            <button class="btn-primary" style="background: #333; width: 100%;" onclick="toggleCart()">Seguir Comprando</button>
+            <div class="secure-text">
+                <i class="fas fa-lock"></i> Pago 100% seguro y datos protegidos
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <div class="container hero-content">
+            <h1>Estilo que une a tu familia</h1>
+            <p>Calidad y moda para todos. Descubre la nueva colección pensada para la comodidad y elegancia de cada miembro de tu hogar.</p>
+            <a href="#products" class="btn-primary">Ver Nueva Colección</a>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section id="categories" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Categorías Destacadas</h2>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=2071&auto=format&fit=crop" alt="Dama">
+                    <div class="category-overlay">
+                        <h3>Para Ella</h3>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop" alt="Caballero">
+                    <div class="category-overlay">
+                        <h3>Para Él</h3>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=1887&auto=format&fit=crop" alt="Niños">
+                    <div class="category-overlay">
+                        <h3>Pequeños</h3>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=1964&auto=format&fit=crop" alt="Accesorios">
+                    <div class="category-overlay">
+                        <h3>Accesorios</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS BEST SELLERS -->
+    <section id="products" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Los Favoritos de Nuestros Clientes</h2>
+            </div>
+            <div class="products-grid">
+                <!-- Producto 1 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=1974&auto=format&fit=crop" alt="Blusa Elegante">
+                    </div>
+                    <div class="product-info">
+                        <h4>Blusa Elegante Seda</h4>
+                        <span class="price">$45.00</span>
+                        <button class="btn-add-cart" onclick="addToCart('Blusa Elegante Seda', 45.00)">Agregar al carrito</button>
+                    </div>
+                </div>
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?q=80&w=1974&auto=format&fit=crop" alt="Camisa Caballero">
+                    </div>
+                    <div class="product-info">
+                        <h4>Camisa Caballero Lino</h4>
+                        <span class="price">$60.00</span>
+                        <button class="btn-add-cart" onclick="addToCart('Camisa Caballero Lino', 60.00)">Agregar al carrito</button>
+                    </div>
+                </div>
+                <!-- Producto 3 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?q=80&w=1974&auto=format&fit=crop" alt="Vestido Niña">
+                    </div>
+                    <div class="product-info">
+                        <h4>Vestido Niña Floral</h4>
+                        <span class="price">$30.00</span>
+                        <button class="btn-add-cart" onclick="addToCart('Vestido Niña Floral', 30.00)">Agregar al carrito</button>
+                    </div>
+                </div>
+                <!-- Producto 4 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=1974&auto=format&fit=crop" alt="Bolso Piel">
+                    </div>
+                    <div class="product-info">
+                        <h4>Bolso Ejecutivo Piel</h4>
+                        <span class="price">$120.00</span>
+                        <button class="btn-add-cart" onclick="addToCart('Bolso Ejecutivo Piel', 120.00)">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="btn-primary" style="background-color: var(--primary-color);">Ver toda la tienda</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop" alt="Interior Tienda">
+                </div>
+                <div class="about-text">
+                    <h2>Bienvenidos a la familia Grupo YANLU</h2>
+                    <p>En Grupo YANLU creemos que la moda es un lenguaje que une generaciones. Nacimos con la misión de ofrecer ropa de alta calidad para damas, caballeros y niños, sin sacrificar el estilo ni la comodidad.</p>
+                    <p>Durante años, hemos vestido a familias que buscan más que una prenda: buscan confianza. Nos dedicamos a seleccionar cada tela y diseño pensando en los momentos especiales de tu vida diaria. Gracias por ser parte de nuestra historia.</p>
+                    
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <h5>Calidad</h5>
+                            <p>Prendas duraderas.</p>
+                        </div>
+                        <div class="value-item">
+                            <h5>Confianza</h5>
+                            <p>Atención personalizada.</p>
+                        </div>
+                        <div class="value-item">
+                            <h5>Estilo</h5>
+                            <p>Vanguardia para todos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Estamos aquí para ti</h2>
+                <p>¿Tienes dudas sobre tallas o disponibilidad? Nuestro equipo está listo para ayudarte.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Nombre Completo" required>
+                        <input type="email" placeholder="Correo Electrónico" required>
+                        <input type="text" placeholder="Asunto">
+                        <textarea rows="5" placeholder="Tu Mensaje"></textarea>
+                        <button type="submit">Enviar Mensaje</button>
+                    </form>
+                </div>
+                <div class="contact-info-card">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Ubicación</h4>
+                            <p>Av. Principal #123, Centro Comercial Norte, Ciudad, País</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+00 000 000 0000</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contacto@yanlu.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horario</h4>
+                            <p>Lunes a Viernes: 9:00 AM - 7:00 PM<br>Sábados: 10:00 AM - 2:00 PM</p>
+                        </div>
+                    </div>
+                    <!-- Mapa Placeholder -->
+                    <div style="margin-top: 20px; width: 100%; height: 150px; background: #ddd; display: flex; align-items: center; justify-content: center; color: #888;">
+                        <span>Google Maps Incrustado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <span class="footer-logo">Grupo YANLU</span>
+                    <p>Tu tienda de confianza para vestir a toda la familia con estilo y calidad.</p>
+                    <div class="social-icons">
+                        <i class="fab fa-facebook-f"></i>
+                        <i class="fab fa-instagram"></i>
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#">Tienda</a></li>
+                        <li><a href="#">Sobre Nosotros</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Políticas</h4>
+                    <ul>
+                        <li><a href="#">Devoluciones</a></li>
+                        <li><a href="#">Envíos</a></li>
+                        <li><a href="#">Términos</a></li>
+                        <li><a href="#">Privacidad</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Newsletter</h4>
+                    <p style="font-size: 0.9rem; color: #ccc; margin-bottom: 15px;">Suscríbete y recibe un 10% de descuento.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Tu email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Grupo YANLU. Todos los derechos reservados. | Diseño con pasión.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT BÁSICO PARA FUNCIONALIDAD -->
+    <script>
+        // Estado inicial del carrito
+        let cart = [];
+
+        // Función para abrir/cerrar el carrito
+        function toggleCart() {
+            const cartPanel = document.getElementById('cart-panel');
+            cartPanel.classList.toggle('cart-open');
+        }
+
+        // Función para agregar productos
+        function addToCart(name, price) {
+            // Agregar producto al array
+            cart.push({ name, price });
+            
+            // Actualizar contador
+            const counter = document.getElementById('cart-counter');
+            counter.textContent = cart.length;
+            
+            // Actualizar lista visual en el carrito
+            updateCartUI();
+            
+            // Efecto visual (alerta suave o notificación)
+            alert(`${name} agregado al carrito.`);
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const totalElement = document.getElementById('cart-total-price');
+            
+            // Limpiar contenedor
+            container.innerHTML = '';
+
+            // Calcular total
+            let total = 0;
+
+            // Renderizar items
+            cart.forEach(item => {
+                total += item.price;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <img src="https://via.placeholder.com/80x100" alt="${item.name}">
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <p>$${item.price.toFixed(2)}</p>
+                            <div style="margin-top:5px; font-size:0.8rem; cursor:pointer; color:red;"><i class="fas fa-trash"></i> Eliminar</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Actualizar total
+            totalElement.textContent = `$${total.toFixed(2)}`;
+            
+            // Si el carrito está vacío mostrar mensaje
+            if(cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; margin-top:50px; color:#888;">Tu carrito está vacío.</p>';
+            }
+        }
+    </script>
+
+</body>
+</html>
